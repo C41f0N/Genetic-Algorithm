@@ -1,0 +1,20 @@
+# Godot 4+ specific ignores
+.godot/
+/android/
+
+# Godot 4+ specific
+.godot/
+
+# Godot 3 fallback (safe to include)
+.import/
+
+# Build / export folders
+export/
+build/
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Mono (if using C#)
+.mono/

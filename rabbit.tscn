@@ -1,0 +1,101 @@
+[gd_scene format=3 uid="uid://chch14b1va3tv"]
+
+[ext_resource type="Texture2D" uid="uid://dhextgeh8bn24" path="res://rabbit-sprite.png" id="1_msxim"]
+[ext_resource type="Script" uid="uid://ngfct2s0k5ty" path="res://rabbit.gd" id="2_bmu3n"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
+size = Vector2(180, 224)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
+atlas = ExtResource("1_msxim")
+region = Rect2(221, 284, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0hol4"]
+atlas = ExtResource("1_msxim")
+region = Rect2(553, 284, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q6r6c"]
+atlas = ExtResource("1_msxim")
+region = Rect2(885, 284, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kdubu"]
+atlas = ExtResource("1_msxim")
+region = Rect2(1217, 284, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d21ai"]
+atlas = ExtResource("1_msxim")
+region = Rect2(1549, 284, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rj586"]
+atlas = ExtResource("1_msxim")
+region = Rect2(221, 616, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4d7sh"]
+atlas = ExtResource("1_msxim")
+region = Rect2(553, 616, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ir8iy"]
+atlas = ExtResource("1_msxim")
+region = Rect2(885, 616, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hqns4"]
+atlas = ExtResource("1_msxim")
+region = Rect2(1217, 616, 227, 226)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_x0ka3"]
+atlas = ExtResource("1_msxim")
+region = Rect2(1549, 616, 227, 226)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_0h7mo"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_epypp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0hol4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q6r6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kdubu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d21ai")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rj586")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4d7sh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ir8iy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hqns4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_x0ka3")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Rabbit" type="CharacterBody2D" unique_id=474996156]
+script = ExtResource("2_bmu3n")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=47144157]
+position = Vector2(8, 0)
+shape = SubResource("RectangleShape2D_0e48y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=781221919]
+sprite_frames = SubResource("SpriteFrames_0h7mo")
+
+[node name="Health Label" type="Label" parent="." unique_id=1917293404]
+modulate = Color(0.34901962, 0.7764706, 0.09019608, 1)
+offset_right = 105.0
+offset_bottom = 53.0
+theme_override_font_sizes/font_size = 45
