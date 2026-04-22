@@ -15,6 +15,7 @@ extends Node2D
 
 func _ready() -> void:
 	randomize()
+	add_to_group("wolf_manager")
 	spawn_initial_wolves()
 
 func spawn_initial_wolves() -> void:
@@ -29,8 +30,17 @@ func spawn_initial_wolves() -> void:
 		wolf.health_decay_rate = randf_range(min_health_decay_rate, max_health_decay_rate)
 		wolf.max_health = randf_range(min_max_health, max_max_health)
 		wolf.health = wolf.max_health
-		wolf.show_vision_debug = debug_first_wolf_fov
+		wolf.show_vision_debug = debug_first_wolf_fov and i == 0
 		get_parent().add_child.call_deferred(wolf)
+
+func reset_for_generation() -> void:
+	_clear_existing_wolves()
+	spawn_initial_wolves()
 
 func _random_spawn_position() -> Vector2:
 	return WorldConfig.random_point_in_world(spawn_padding)
+
+func _clear_existing_wolves() -> void:
+	for node in get_tree().get_nodes_in_group("wolf"):
+		if is_instance_valid(node):
+			node.queue_free()

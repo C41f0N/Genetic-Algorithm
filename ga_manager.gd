@@ -18,11 +18,15 @@ signal phase_changed(phase_name: String)
 @export var mutation_rate: float = 0.10
 @export var mutation_scale: float = 0.08
 @export var seed: int = 12345
+@export var fast_forward_scale: float = 2.0
+@export var results_hold_seconds: float = 5.0
 
 var generation: int = 0
 var phase: Phase = Phase.SETUP
 var time_remaining: float = 0.0
 var phase_delay: float = 0.0
+var paused: bool = false
+var fast_forward_enabled: bool = false
 
 var _rng := RandomNumberGenerator.new()
 var _next_genome_id: int = 1
@@ -33,11 +37,18 @@ var _last_breeding_lines: Array[String] = []
 
 func _ready() -> void:
 	_rng.seed = seed
+	_apply_time_scale()
 	if enabled:
 		call_deferred("start_ga")
 
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
+
 func _process(delta: float) -> void:
 	if not enabled:
+		return
+
+	if paused:
 		return
 
 	if phase_delay > 0.0:
@@ -52,6 +63,8 @@ func _process(delta: float) -> void:
 			_begin_evaluation()
 
 func start_ga() -> void:
+	paused = false
+	_apply_time_scale()
 	generation = 0
 	_next_genome_id = 1
 	_current_genomes.clear()
@@ -86,6 +99,69 @@ func get_phase_name() -> String:
 			return "BREEDING"
 	return "UNKNOWN"
 
+func is_paused() -> bool:
+	return paused
+
+func is_fast_forward_enabled() -> bool:
+	return fast_forward_enabled
+
+func get_fast_forward_scale() -> float:
+	return fast_forward_scale
+
+func pause_simulation() -> void:
+	paused = true
+	_apply_time_scale()
+
+func resume_simulation() -> void:
+	paused = false
+	_apply_time_scale()
+
+func set_fast_forward_enabled(enabled_fast: bool) -> void:
+	fast_forward_enabled = enabled_fast
+	_apply_time_scale()
+
+func set_fast_forward_scale(scale: float) -> void:
+	fast_forward_scale = max(1.0, scale)
+	fast_forward_enabled = fast_forward_scale > 1.0
+	_apply_time_scale()
+
+func toggle_fast_forward() -> void:
+	set_fast_forward_enabled(not fast_forward_enabled)
+
+func skip_to_evaluation() -> void:
+	if not enabled:
+		return
+	if phase == Phase.RUNNING:
+		_begin_evaluation()
+
+func advance_to_next_phase() -> void:
+	if not enabled:
+		return
+
+	if phase == Phase.SETUP:
+		phase_delay = 0.0
+		_start_running_phase()
+		return
+
+	if phase == Phase.RUNNING:
+		_begin_evaluation()
+		return
+
+	if phase == Phase.EVALUATION:
+		_begin_breeding()
+		return
+
+	if phase == Phase.BREEDING:
+		phase_delay = 0.0
+		generation += 1
+		_start_setup_phase()
+
+func get_last_ranked() -> Array[Dictionary]:
+	return _last_ranked
+
+func get_last_breeding_lines() -> Array[String]:
+	return _last_breeding_lines
+
 func get_overlay_text() -> String:
 	if not enabled:
 		return "GA: disabled"
@@ -114,6 +190,7 @@ func get_overlay_text() -> String:
 func _start_setup_phase() -> void:
 	phase = Phase.SETUP
 	emit_signal("phase_changed", get_phase_name())
+	_reset_wolves_for_generation()
 	if _current_genomes.is_empty():
 		_current_genomes = _create_random_generation(population_size)
 	_spawn_generation(_current_genomes)
@@ -146,7 +223,7 @@ func _begin_breeding() -> void:
 	emit_signal("phase_changed", get_phase_name())
 	var next_gen = _breed_next_generation()
 	_current_genomes = next_gen
-	phase_delay = inter_phase_delay_seconds
+	phase_delay = results_hold_seconds
 
 func _create_random_generation(count: int) -> Array[Dictionary]:
 	var genomes: Array[Dictionary] = []
@@ -271,3 +348,18 @@ func _set_live_rabbit_fitness(genome_id: int, fitness: float) -> void:
 
 func _get_rabbit_manager() -> Node:
 	return get_tree().get_first_node_in_group("rabbit_manager")
+
+func _reset_wolves_for_generation() -> void:
+	var manager = get_tree().get_first_node_in_group("wolf_manager")
+	if manager and manager.has_method("reset_for_generation"):
+		manager.reset_for_generation()
+
+func _apply_time_scale() -> void:
+	if paused:
+		Engine.time_scale = 0.0
+		return
+
+	if fast_forward_enabled:
+		Engine.time_scale = fast_forward_scale
+	else:
+		Engine.time_scale = 1.0

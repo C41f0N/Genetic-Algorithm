@@ -53,6 +53,8 @@ animations = [{
 [node name="Wolf" type="CharacterBody2D" unique_id=2018947621]
 collision_mask = 0
 script = ExtResource("2_8i16t")
+speed = 900.0
+vision_distance = 600.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1339568957]
 position = Vector2(3, 26)
@@ -64,4 +66,4 @@ sprite_frames = SubResource("SpriteFrames_x0ka3")
 frame_progress = 0.38240904
 
 [node name="HealthBar" parent="." unique_id=2101228559 instance=ExtResource("3_8rgm2")]
-position = Vector2(1, 40)
+position = Vector2(0, 71)

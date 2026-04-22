@@ -18,4 +18,9 @@ func _update_text() -> void:
 	if GAManager == null or not GAManager.enabled:
 		text = "GA: disabled"
 		return
-	text = GAManager.get_overlay_text()
+	var run_state = "Paused" if GAManager.is_paused() else ("Fast" if GAManager.is_fast_forward_enabled() else "Running")
+	text = "Generation %d | %s | %s" % [
+		GAManager.generation,
+		GAManager.get_phase_name(),
+		run_state
+	]

@@ -8,6 +8,8 @@
 [ext_resource type="Script" uid="uid://dh36bcgp4xqdq" path="res://entity_details_panel.gd" id="6_bimim"]
 [ext_resource type="Script" uid="uid://cdoedu0ort2qf" path="res://population_footer.gd" id="7_bwuo3"]
 [ext_resource type="Script" path="res://ga_overlay.gd" id="8_2xl38"]
+[ext_resource type="Script" path="res://ga_controls_panel.gd" id="9_t15sf"]
+[ext_resource type="Script" path="res://ga_breeding_panel.gd" id="10_3o0g0"]
 
 [node name="Node2D" type="Node2D" unique_id=1429305689]
 script = ExtResource("1_7c6wd")
@@ -59,3 +61,69 @@ offset_right = 1040.0
 offset_bottom = 240.0
 autowrap_mode = 2
 script = ExtResource("8_2xl38")
+
+[node name="GAControls" type="PanelContainer" parent="UI"]
+offset_left = 12.0
+offset_top = 270.0
+offset_right = 300.0
+offset_bottom = 430.0
+script = ExtResource("9_t15sf")
+
+[node name="VBox" type="VBoxContainer" parent="UI/GAControls"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/GAControls/VBox"]
+layout_mode = 2
+text = "GA Controls"
+
+[node name="Status" type="Label" parent="UI/GAControls/VBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Gen 0"
+
+[node name="Buttons" type="HBoxContainer" parent="UI/GAControls/VBox"]
+layout_mode = 2
+
+[node name="Start" type="Button" parent="UI/GAControls/VBox/Buttons"]
+layout_mode = 2
+text = "Start"
+
+[node name="PauseResume" type="Button" parent="UI/GAControls/VBox/Buttons"]
+layout_mode = 2
+text = "Pause"
+
+[node name="SkipToEval" type="Button" parent="UI/GAControls/VBox/Buttons"]
+layout_mode = 2
+text = "To Eval"
+
+[node name="NextPhase" type="Button" parent="UI/GAControls/VBox/Buttons"]
+layout_mode = 2
+text = "Next"
+
+[node name="FastForwardMode" type="OptionButton" parent="UI/GAControls/VBox/Buttons"]
+layout_mode = 2
+selected = 0
+
+[node name="GABreedingPanel" type="PanelContainer" parent="UI"]
+offset_left = 1045.0
+offset_top = 12.0
+offset_right = 1510.0
+offset_bottom = 430.0
+script = ExtResource("10_3o0g0")
+
+[node name="VBox" type="VBoxContainer" parent="UI/GABreedingPanel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="UI/GABreedingPanel/VBox"]
+layout_mode = 2
+text = "Generation Results"
+
+[node name="Leaderboard" type="Label" parent="UI/GABreedingPanel/VBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Top performers"
+
+[node name="Crossovers" type="Label" parent="UI/GABreedingPanel/VBox"]
+layout_mode = 2
+autowrap_mode = 2
+text = "Crossovers + mutations"

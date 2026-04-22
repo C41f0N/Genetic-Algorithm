@@ -3,7 +3,7 @@ extends Camera2D
 @export var drag_button: MouseButton = MOUSE_BUTTON_MIDDLE
 @export var clamp_to_world: bool = true
 @export var zoom_step: float = 0.08
-@export var min_zoom: float = 0.45
+@export var min_zoom: float = 0.02
 @export var max_zoom: float = 2.2
 
 var _dragging: bool = false
