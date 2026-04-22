@@ -18,7 +18,7 @@ func _update_text() -> void:
 	if GAManager == null or not GAManager.enabled:
 		text = "GA: disabled"
 		return
-	var run_state = "Paused" if GAManager.is_paused() else ("Fast" if GAManager.is_fast_forward_enabled() else "Running")
+	var run_state = "Review" if GAManager.is_review_locked() else ("Paused" if GAManager.is_paused() else ("Fast" if GAManager.is_fast_forward_enabled() else "Running"))
 	text = "Generation %d | %s | %s" % [
 		GAManager.generation,
 		GAManager.get_phase_name(),

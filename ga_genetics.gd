@@ -45,6 +45,61 @@ static func blend_crossover(parent_a: Dictionary, parent_b: Dictionary, child_id
 		child[key] = clamp_to_gene_bounds(key, value)
 	return child
 
+static func breed_child(parent_a: Dictionary, parent_b: Dictionary, child_id: int, generation: int, rng: RandomNumberGenerator, mutation_rate: float, mutation_scale: float) -> Dictionary:
+	var child = blend_crossover(parent_a, parent_b, child_id, generation)
+	var gene_rows: Array[Dictionary] = []
+	for key in GENE_KEYS:
+		var parent_a_value = float(parent_a.get(key, 0.0))
+		var parent_b_value = float(parent_b.get(key, 0.0))
+		var crossover_value = float(child.get(key, 0.0))
+		gene_rows.append({
+			"gene": key,
+			"parent_a": parent_a_value,
+			"parent_b": parent_b_value,
+			"crossover": crossover_value,
+			"mutation_delta": 0.0,
+			"final": crossover_value,
+			"mutated": false,
+		})
+
+	var mutations: Array[Dictionary] = []
+	for key in GENE_KEYS:
+		if rng.randf() > mutation_rate:
+			continue
+
+		var bounds: Vector2 = GENE_BOUNDS[key]
+		var range_size = bounds.y - bounds.x
+		var delta = rng.randf_range(-range_size * mutation_scale, range_size * mutation_scale)
+		var old_value = float(child[key])
+		var new_value = clamp_to_gene_bounds(key, old_value + delta)
+		child[key] = new_value
+		var mutation = {
+			"gene": key,
+			"from": old_value,
+			"to": new_value,
+			"delta": new_value - old_value,
+		}
+		mutations.append(mutation)
+		for row in gene_rows:
+			if row.get("gene", "") == key:
+				row["mutation_delta"] = mutation.get("delta", 0.0)
+				row["final"] = new_value
+				row["mutated"] = true
+				row["mutation_from"] = old_value
+				row["mutation_to"] = new_value
+				break
+
+	child["mutations"] = mutations
+	return {
+		"child_id": child_id,
+		"generation": generation,
+		"parent1_id": int(parent_a.get("genome_id", -1)),
+		"parent2_id": int(parent_b.get("genome_id", -1)),
+		"genome": child,
+		"gene_rows": gene_rows,
+		"mutations": mutations,
+	}
+
 static func mutate_genome(genome: Dictionary, rng: RandomNumberGenerator, mutation_rate: float, mutation_scale: float) -> void:
 	var mutations: Array = []
 	for key in GENE_KEYS:

@@ -19,7 +19,6 @@ signal phase_changed(phase_name: String)
 @export var mutation_scale: float = 0.08
 @export var seed: int = 12345
 @export var fast_forward_scale: float = 2.0
-@export var results_hold_seconds: float = 5.0
 
 var generation: int = 0
 var phase: Phase = Phase.SETUP
@@ -27,6 +26,7 @@ var time_remaining: float = 0.0
 var phase_delay: float = 0.0
 var paused: bool = false
 var fast_forward_enabled: bool = false
+var review_locked: bool = false
 
 var _rng := RandomNumberGenerator.new()
 var _next_genome_id: int = 1
@@ -34,6 +34,8 @@ var _current_genomes: Array[Dictionary] = []
 var _fitness_records: Dictionary = {}
 var _last_ranked: Array[Dictionary] = []
 var _last_breeding_lines: Array[String] = []
+var _last_breeding_iterations: Array[Dictionary] = []
+var _last_generation_report: Dictionary = {}
 
 func _ready() -> void:
 	_rng.seed = seed
@@ -64,6 +66,7 @@ func _process(delta: float) -> void:
 
 func start_ga() -> void:
 	paused = false
+	review_locked = false
 	_apply_time_scale()
 	generation = 0
 	_next_genome_id = 1
@@ -71,6 +74,8 @@ func start_ga() -> void:
 	_fitness_records.clear()
 	_last_ranked.clear()
 	_last_breeding_lines.clear()
+	_last_breeding_iterations.clear()
+	_last_generation_report.clear()
 	_start_setup_phase()
 
 func register_rabbit_death(rabbit: Node, cause: String) -> void:
@@ -104,6 +109,9 @@ func is_paused() -> bool:
 
 func is_fast_forward_enabled() -> bool:
 	return fast_forward_enabled
+
+func is_review_locked() -> bool:
+	return review_locked
 
 func get_fast_forward_scale() -> float:
 	return fast_forward_scale
@@ -152,15 +160,25 @@ func advance_to_next_phase() -> void:
 		return
 
 	if phase == Phase.BREEDING:
+		review_locked = false
+		paused = false
 		phase_delay = 0.0
 		generation += 1
+		_apply_time_scale()
 		_start_setup_phase()
+		return
 
 func get_last_ranked() -> Array[Dictionary]:
 	return _last_ranked
 
 func get_last_breeding_lines() -> Array[String]:
 	return _last_breeding_lines
+
+func get_last_breeding_iterations() -> Array[Dictionary]:
+	return _last_breeding_iterations
+
+func get_generation_report() -> Dictionary:
+	return _last_generation_report
 
 func get_overlay_text() -> String:
 	if not enabled:
@@ -189,6 +207,7 @@ func get_overlay_text() -> String:
 
 func _start_setup_phase() -> void:
 	phase = Phase.SETUP
+	review_locked = false
 	emit_signal("phase_changed", get_phase_name())
 	_reset_wolves_for_generation()
 	if _current_genomes.is_empty():
@@ -206,6 +225,7 @@ func _continue_after_delay() -> void:
 
 func _start_running_phase() -> void:
 	phase = Phase.RUNNING
+	review_locked = false
 	time_remaining = generation_duration_seconds
 	emit_signal("phase_changed", get_phase_name())
 
@@ -213,17 +233,32 @@ func _begin_evaluation() -> void:
 	if phase == Phase.EVALUATION or phase == Phase.BREEDING:
 		return
 	phase = Phase.EVALUATION
-	emit_signal("phase_changed", get_phase_name())
 	_collect_survivors_metrics()
 	_last_ranked = _rank_population()
-	_begin_breeding()
+	_last_generation_report = {
+		"generation": generation,
+		"summary": _build_generation_summary(),
+		"ranked": _last_ranked.duplicate(true),
+		"breeding_iterations": [],
+		"next_genomes": [],
+	}
+	review_locked = true
+	paused = false
+	_apply_time_scale()
+	emit_signal("phase_changed", get_phase_name())
 
 func _begin_breeding() -> void:
 	phase = Phase.BREEDING
-	emit_signal("phase_changed", get_phase_name())
+	review_locked = true
+	paused = false
+	_apply_time_scale()
 	var next_gen = _breed_next_generation()
 	_current_genomes = next_gen
-	phase_delay = results_hold_seconds
+	if _last_generation_report.is_empty():
+		_last_generation_report = {}
+	_last_generation_report["breeding_iterations"] = _last_breeding_iterations.duplicate(true)
+	_last_generation_report["next_genomes"] = _current_genomes.duplicate(true)
+	emit_signal("phase_changed", get_phase_name())
 
 func _create_random_generation(count: int) -> Array[Dictionary]:
 	var genomes: Array[Dictionary] = []
@@ -284,6 +319,7 @@ func _calculate_fitness(metrics: Dictionary) -> float:
 
 func _breed_next_generation() -> Array[Dictionary]:
 	_last_breeding_lines.clear()
+	_last_breeding_iterations.clear()
 	if _last_ranked.is_empty():
 		return _create_random_generation(population_size)
 
@@ -307,18 +343,23 @@ func _breed_next_generation() -> Array[Dictionary]:
 	while next_gen.size() < population_size:
 		var parent_a = _tournament_pick(breeder_pool)
 		var parent_b = _tournament_pick(breeder_pool)
-		var child = GAGenetics.blend_crossover(parent_a.get("genome", {}), parent_b.get("genome", {}), _take_genome_id(), generation + 1)
-		GAGenetics.mutate_genome(child, _rng, mutation_rate, mutation_scale)
+		var breeding_result = GAGenetics.breed_child(parent_a.get("genome", {}), parent_b.get("genome", {}), _take_genome_id(), generation + 1, _rng, mutation_rate, mutation_scale)
+		var child: Dictionary = breeding_result.get("genome", {})
 		next_gen.append(child)
+		_last_breeding_iterations.append(breeding_result)
 
-		var msg = "#%d + #%d -> #%d" % [int(parent_a.get("genome_id", -1)), int(parent_b.get("genome_id", -1)), int(child.get("genome_id", -1))]
-		var muts: Array = child.get("mutations", [])
+		var msg = "#%d + #%d -> #%d" % [int(breeding_result.get("parent1_id", -1)), int(breeding_result.get("parent2_id", -1)), int(breeding_result.get("child_id", -1))]
+		var muts: Array = breeding_result.get("mutations", [])
 		if not muts.is_empty():
 			var names: Array[String] = []
 			for m in muts:
 				names.append(String(m.get("gene", "?")))
 			msg += " (mut: %s)" % ", ".join(names)
 		_last_breeding_lines.append(msg)
+
+	if not _last_generation_report.is_empty():
+		_last_generation_report["breeding_iterations"] = _last_breeding_iterations.duplicate(true)
+		_last_generation_report["next_genomes"] = next_gen.duplicate(true)
 
 	return next_gen
 
@@ -355,7 +396,7 @@ func _reset_wolves_for_generation() -> void:
 		manager.reset_for_generation()
 
 func _apply_time_scale() -> void:
-	if paused:
+	if paused or review_locked:
 		Engine.time_scale = 0.0
 		return
 
@@ -363,3 +404,20 @@ func _apply_time_scale() -> void:
 		Engine.time_scale = fast_forward_scale
 	else:
 		Engine.time_scale = 1.0
+
+func _build_generation_summary() -> Dictionary:
+	var total_fitness := 0.0
+	var best_fitness := 0.0
+	var total_carrots := 0
+	for row in _last_ranked:
+		var fitness = float(row.get("fitness", 0.0))
+		total_fitness += fitness
+		best_fitness = max(best_fitness, fitness)
+		var metrics: Dictionary = row.get("metrics", {})
+		total_carrots += int(metrics.get("carrots_eaten", 0))
+	return {
+		"population": _last_ranked.size(),
+		"best_fitness": best_fitness,
+		"avg_fitness": 0.0 if _last_ranked.is_empty() else total_fitness / float(_last_ranked.size()),
+		"total_carrots": total_carrots,
+	}

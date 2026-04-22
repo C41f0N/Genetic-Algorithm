@@ -72,9 +72,17 @@ func _refresh() -> void:
 	status_label.text = "Gen %d | %s | %s" % [
 		GAManager.generation,
 		GAManager.get_phase_name(),
-		("Paused" if GAManager.is_paused() else ("Fast" if GAManager.is_fast_forward_enabled() else "Running"))
+		("Review" if GAManager.is_review_locked() else ("Paused" if GAManager.is_paused() else ("Fast" if GAManager.is_fast_forward_enabled() else "Running")))
 	]
 	pause_button.text = "Resume" if GAManager.is_paused() else "Pause"
+	pause_button.disabled = GAManager.is_review_locked()
+	eval_button.disabled = GAManager.is_review_locked()
+	if GAManager.is_review_locked():
+		next_button.text = "Start Breeding" if GAManager.get_phase_name() == "EVALUATION" else "Continue Generation"
+	else:
+		next_button.text = "Next"
+	next_button.disabled = false
+	fast_mode.disabled = GAManager.is_review_locked()
 	_sync_fast_mode_selection()
 
 func _populate_fast_mode_options() -> void:

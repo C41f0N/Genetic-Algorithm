@@ -7,9 +7,9 @@
 [ext_resource type="Script" uid="uid://6bur4jjqrnw0" path="res://wolf_manager.gd" id="5_e86am"]
 [ext_resource type="Script" uid="uid://dh36bcgp4xqdq" path="res://entity_details_panel.gd" id="6_bimim"]
 [ext_resource type="Script" uid="uid://cdoedu0ort2qf" path="res://population_footer.gd" id="7_bwuo3"]
-[ext_resource type="Script" path="res://ga_overlay.gd" id="8_2xl38"]
-[ext_resource type="Script" path="res://ga_controls_panel.gd" id="9_t15sf"]
-[ext_resource type="Script" path="res://ga_breeding_panel.gd" id="10_3o0g0"]
+[ext_resource type="Script" uid="uid://c7cnjgd4vkoy" path="res://ga_overlay.gd" id="8_2xl38"]
+[ext_resource type="Script" uid="uid://xe2ske5pkuqt" path="res://ga_controls_panel.gd" id="9_t15sf"]
+[ext_resource type="Script" uid="uid://cx0biwdgnkoqn" path="res://ga_review_panel.gd" id="10_3o0g0"]
 
 [node name="Node2D" type="Node2D" unique_id=1429305689]
 script = ExtResource("1_7c6wd")
@@ -54,7 +54,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("7_bwuo3")
 
-[node name="GAOverlay" type="Label" parent="UI"]
+[node name="GAOverlay" type="Label" parent="UI" unique_id=1234775427]
 offset_left = 320.0
 offset_top = 12.0
 offset_right = 1040.0
@@ -62,68 +62,154 @@ offset_bottom = 240.0
 autowrap_mode = 2
 script = ExtResource("8_2xl38")
 
-[node name="GAControls" type="PanelContainer" parent="UI"]
+[node name="GAControls" type="PanelContainer" parent="UI" unique_id=2094991272]
 offset_left = 12.0
 offset_top = 270.0
 offset_right = 300.0
 offset_bottom = 430.0
 script = ExtResource("9_t15sf")
 
-[node name="VBox" type="VBoxContainer" parent="UI/GAControls"]
+[node name="VBox" type="VBoxContainer" parent="UI/GAControls" unique_id=1321358126]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="UI/GAControls/VBox"]
+[node name="Title" type="Label" parent="UI/GAControls/VBox" unique_id=1930754630]
 layout_mode = 2
 text = "GA Controls"
 
-[node name="Status" type="Label" parent="UI/GAControls/VBox"]
+[node name="Status" type="Label" parent="UI/GAControls/VBox" unique_id=1268699748]
 layout_mode = 2
-autowrap_mode = 2
 text = "Gen 0"
+autowrap_mode = 2
 
-[node name="Buttons" type="HBoxContainer" parent="UI/GAControls/VBox"]
+[node name="Buttons" type="HBoxContainer" parent="UI/GAControls/VBox" unique_id=1575363795]
 layout_mode = 2
 
-[node name="Start" type="Button" parent="UI/GAControls/VBox/Buttons"]
+[node name="Start" type="Button" parent="UI/GAControls/VBox/Buttons" unique_id=1268755491]
 layout_mode = 2
 text = "Start"
 
-[node name="PauseResume" type="Button" parent="UI/GAControls/VBox/Buttons"]
+[node name="PauseResume" type="Button" parent="UI/GAControls/VBox/Buttons" unique_id=949780940]
 layout_mode = 2
 text = "Pause"
 
-[node name="SkipToEval" type="Button" parent="UI/GAControls/VBox/Buttons"]
+[node name="SkipToEval" type="Button" parent="UI/GAControls/VBox/Buttons" unique_id=67486615]
 layout_mode = 2
 text = "To Eval"
 
-[node name="NextPhase" type="Button" parent="UI/GAControls/VBox/Buttons"]
+[node name="NextPhase" type="Button" parent="UI/GAControls/VBox/Buttons" unique_id=2082357591]
 layout_mode = 2
 text = "Next"
 
-[node name="FastForwardMode" type="OptionButton" parent="UI/GAControls/VBox/Buttons"]
+[node name="FastForwardMode" type="OptionButton" parent="UI/GAControls/VBox/Buttons" unique_id=1313626802]
 layout_mode = 2
-selected = 0
 
-[node name="GABreedingPanel" type="PanelContainer" parent="UI"]
-offset_left = 1045.0
+[node name="GABreedingPanel" type="PanelContainer" parent="UI" unique_id=1478817590]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 12.0
 offset_top = 12.0
-offset_right = 1510.0
-offset_bottom = 430.0
+offset_right = -12.0
+offset_bottom = -52.0
 script = ExtResource("10_3o0g0")
 
-[node name="VBox" type="VBoxContainer" parent="UI/GABreedingPanel"]
+[node name="VBox" type="VBoxContainer" parent="UI/GABreedingPanel" unique_id=902605453]
 layout_mode = 2
 
-[node name="Title" type="Label" parent="UI/GABreedingPanel/VBox"]
+[node name="Header" type="Label" parent="UI/GABreedingPanel/VBox" unique_id=448681772]
 layout_mode = 2
-text = "Generation Results"
+text = "Generation Review"
 
-[node name="Leaderboard" type="Label" parent="UI/GABreedingPanel/VBox"]
+[node name="Summary" type="Label" parent="UI/GABreedingPanel/VBox" unique_id=125306149]
 layout_mode = 2
+text = "Summary"
 autowrap_mode = 2
-text = "Top performers"
 
-[node name="Crossovers" type="Label" parent="UI/GABreedingPanel/VBox"]
+[node name="Body" type="ScrollContainer" parent="UI/GABreedingPanel/VBox" unique_id=1641503763]
 layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Content" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body" unique_id=1634870151]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LeaderboardBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=853193157]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="LeaderboardTitle" type="Label" parent="UI/GABreedingPanel/VBox/Body/Content/LeaderboardBox" unique_id=547806363]
+layout_mode = 2
+text = "Ranked Rabbits"
+
+[node name="Leaderboard" type="RichTextLabel" parent="UI/GABreedingPanel/VBox/Body/Content/LeaderboardBox" unique_id=1403494883]
+layout_mode = 2
+bbcode_enabled = true
 autowrap_mode = 2
-text = "Crossovers + mutations"
+scroll_active = true
+custom_minimum_size = Vector2(300, 260)
+
+[node name="IterationBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=467105514]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 3
+
+[node name="IterationsTitle" type="Label" parent="UI/GABreedingPanel/VBox/Body/Content/IterationBox" unique_id=602744575]
+layout_mode = 2
+text = "Breeding Iterations"
+
+[node name="IterationList" type="ItemList" parent="UI/GABreedingPanel/VBox/Body/Content/IterationBox" unique_id=58714196]
+custom_minimum_size = Vector2(280, 260)
+layout_mode = 2
+
+[node name="OffspringBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=212347688]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="OffspringTitle" type="Label" parent="UI/GABreedingPanel/VBox/Body/Content/OffspringBox" unique_id=1775109313]
+layout_mode = 2
+text = "Final Offspring"
+
+[node name="OffspringList" type="RichTextLabel" parent="UI/GABreedingPanel/VBox/Body/Content/OffspringBox" unique_id=837142990]
+layout_mode = 2
+bbcode_enabled = true
+autowrap_mode = 2
+scroll_active = true
+custom_minimum_size = Vector2(330, 260)
+
+[node name="IterationNav" type="HBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content/IterationBox" unique_id=73448208]
+layout_mode = 2
+
+[node name="PrevIteration" type="Button" parent="UI/GABreedingPanel/VBox/Body/Content/IterationBox/IterationNav" unique_id=1623402969]
+layout_mode = 2
+text = "Prev Child"
+
+[node name="NextIteration" type="Button" parent="UI/GABreedingPanel/VBox/Body/Content/IterationBox/IterationNav" unique_id=1401725559]
+layout_mode = 2
+text = "Next Child"
+
+[node name="DetailBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=206503847]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="DetailTitle" type="Label" parent="UI/GABreedingPanel/VBox/Body/Content/DetailBox" unique_id=858709883]
+layout_mode = 2
+text = "Child Detail"
+
+[node name="Detail" type="RichTextLabel" parent="UI/GABreedingPanel/VBox/Body/Content/DetailBox" unique_id=294781605]
+layout_mode = 2
+bbcode_enabled = true
+autowrap_mode = 2
+scroll_active = true
+custom_minimum_size = Vector2(330, 260)
+
+[node name="BottomBar" type="HBoxContainer" parent="UI/GABreedingPanel/VBox" unique_id=1022158927]
+layout_mode = 2
+
+[node name="Continue" type="Button" parent="UI/GABreedingPanel/VBox/BottomBar" unique_id=79204788]
+layout_mode = 2
+text = "Continue Generation"
