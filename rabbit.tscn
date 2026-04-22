@@ -2,9 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://dhextgeh8bn24" path="res://rabbit-sprite.png" id="1_msxim"]
 [ext_resource type="Script" uid="uid://ngfct2s0k5ty" path="res://rabbit.gd" id="2_bmu3n"]
+[ext_resource type="Script" uid="uid://c2chqkcluq8oi" path="res://health_bar.gd" id="3_bmu3n"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_0e48y"]
-size = Vector2(180, 224)
+size = Vector2(55, 70)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_epypp"]
 atlas = ExtResource("1_msxim")
@@ -88,14 +89,13 @@ animations = [{
 script = ExtResource("2_bmu3n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=47144157]
-position = Vector2(8, 0)
+position = Vector2(2.5, 0)
 shape = SubResource("RectangleShape2D_0e48y")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=781221919]
+scale = Vector2(0.30973446, 0.30973452)
 sprite_frames = SubResource("SpriteFrames_0h7mo")
 
-[node name="Health Label" type="Label" parent="." unique_id=1917293404]
-modulate = Color(0.34901962, 0.7764706, 0.09019608, 1)
-offset_right = 105.0
-offset_bottom = 53.0
-theme_override_font_sizes/font_size = 45
+[node name="HealthBar" type="Node2D" parent="." unique_id=1624771528]
+position = Vector2(1, 42)
+script = ExtResource("3_bmu3n")

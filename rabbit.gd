@@ -12,11 +12,9 @@ enum State {
 var health : float = 100
 
 var target_position: Vector2
-var healthLabel
+var healthBar
 
 func _ready() -> void:
-
-	healthLabel = $"Health Label"
 
 	randomize()
 	sprite.play("default")
@@ -24,9 +22,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	
-	healthLabel.text = str(int(health)) + "%"
 	health -= 0.01
+	$HealthBar.queue_redraw()
 	
 	if state == State.IDLE:
 		velocity = Vector2.ZERO
@@ -79,4 +76,5 @@ func pick_new_target():
 	)
 	
 	print(target_position)
+	
 	

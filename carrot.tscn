@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://esqcarjb26r0"]
+
+[ext_resource type="Texture2D" uid="uid://y7ui8r171qmx" path="res://carrot-sprite.png" id="1_1sbab"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_epypp"]
+radius = 161.92595
+
+[node name="Carrot" type="Area2D" unique_id=2127763754]
+scale = Vector2(0.235, 0.235)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1416333470]
+shape = SubResource("CircleShape2D_epypp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1597809317]
+texture = ExtResource("1_1sbab")
