@@ -86,6 +86,7 @@ animations = [{
 }]
 
 [node name="Rabbit" type="CharacterBody2D" unique_id=474996156]
+collision_mask = 0
 script = ExtResource("2_bmu3n")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=47144157]

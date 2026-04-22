@@ -1,0 +1,67 @@
+[gd_scene format=3 uid="uid://c1nf6dlihqt13"]
+
+[ext_resource type="Texture2D" uid="uid://nguk8e6wwjkc" path="res://wolf-sprite.png" id="1_fv4gx"]
+[ext_resource type="Script" uid="uid://b3y1u13h1kqkg" path="res://wolf.gd" id="2_8i16t"]
+[ext_resource type="PackedScene" uid="uid://bejl6lq7p2k4y" path="res://health_bar.tscn" id="3_8rgm2"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0hol4"]
+size = Vector2(100, 72)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8rgm2"]
+atlas = ExtResource("1_fv4gx")
+region = Rect2(0, 433, 250, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ol4uw"]
+atlas = ExtResource("1_fv4gx")
+region = Rect2(250, 433, 250, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2rpk5"]
+atlas = ExtResource("1_fv4gx")
+region = Rect2(1000, 183, 250, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nmsm7"]
+atlas = ExtResource("1_fv4gx")
+region = Rect2(250, 183, 250, 195)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0dv2g"]
+atlas = ExtResource("1_fv4gx")
+region = Rect2(500, 183, 250, 195)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_x0ka3"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8rgm2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ol4uw")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2rpk5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nmsm7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0dv2g")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="Wolf" type="CharacterBody2D" unique_id=2018947621]
+collision_mask = 0
+script = ExtResource("2_8i16t")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1339568957]
+position = Vector2(3, 26)
+shape = SubResource("RectangleShape2D_0hol4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1283764223]
+scale = Vector2(0.68717957, 0.68717945)
+sprite_frames = SubResource("SpriteFrames_x0ka3")
+frame_progress = 0.38240904
+
+[node name="HealthBar" parent="." unique_id=2101228559 instance=ExtResource("3_8rgm2")]
+position = Vector2(1, 40)

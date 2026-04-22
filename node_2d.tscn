@@ -1,21 +1,20 @@
 [gd_scene format=3 uid="uid://dc6ronh07ugi8"]
 
-[ext_resource type="PackedScene" uid="uid://chch14b1va3tv" path="res://rabbit.tscn" id="1_wtcfe"]
-[ext_resource type="PackedScene" uid="uid://esqcarjb26r0" path="res://carrot.tscn" id="2_0e48y"]
+[ext_resource type="Script" uid="uid://dvf8a5px1lbph" path="res://carrot_manager.gd" id="3_m0i7t"]
+[ext_resource type="Script" uid="uid://fg66ks01xxa7" path="res://rabbit_manager.gd" id="4_vfc8g"]
+[ext_resource type="Script" uid="uid://6bur4jjqrnw0" path="res://wolf_manager.gd" id="5_e86am"]
 
 [node name="Node2D" type="Node2D" unique_id=1429305689]
 
+[node name="CarrotManager" type="Node2D" parent="." unique_id=1083058930]
+script = ExtResource("3_m0i7t")
+
+[node name="RabbitManager" type="Node2D" parent="." unique_id=42234037]
+script = ExtResource("4_vfc8g")
+
+[node name="WolfManager" type="Node2D" parent="." unique_id=937958797]
+script = ExtResource("5_e86am")
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2029425963]
 position = Vector2(-3, -3)
-
-[node name="Rabbit2" parent="." unique_id=2025121929 instance=ExtResource("1_wtcfe")]
-collision_mask = 128
-speed = 500.0
-
-[node name="Rabbit3" parent="." unique_id=755022213 instance=ExtResource("1_wtcfe")]
-collision_mask = 2
-speed = 200.0
-
-[node name="Rabbit" parent="." unique_id=474996156 instance=ExtResource("1_wtcfe")]
-
-[node name="Carrot" parent="." unique_id=2127763754 instance=ExtResource("2_0e48y")]
+zoom = Vector2(0.895, 0.895)
