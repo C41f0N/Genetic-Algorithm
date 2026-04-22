@@ -2,12 +2,12 @@ extends RefCounted
 class_name GAGenetics
 
 const GENE_BOUNDS := {
-	"speed": Vector2(90.0, 200.0),
-	"vision_distance": Vector2(160.0, 300.0),
-	"vision_cone_angle": Vector2(70.0, 140.0),
-	"health_decay_rate": Vector2(1.5, 3.5),
-	"flee_speed_multiplier": Vector2(1.1, 1.7),
-	"predator_detection_distance": Vector2(120.0, 260.0),
+	"speed": Vector2(20.0, 300.0),
+	"vision_distance": Vector2(10.0, 300.0),
+	"vision_cone_angle": Vector2(15.0, 80.0),
+	"health_decay_rate": Vector2(1.5, 10),
+	"flee_speed_multiplier": Vector2(1.1, 2.3),
+	"predator_detection_distance": Vector2(40.0, 260.0),
 }
 
 const GENE_KEYS := [

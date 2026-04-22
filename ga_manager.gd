@@ -15,7 +15,7 @@ signal phase_changed(phase_name: String)
 @export var generation_duration_seconds: float = 120.0
 @export var inter_phase_delay_seconds: float = 2.0
 @export var elite_count: int = 20
-@export var mutation_rate: float = 0.10
+@export var mutation_rate: float = 0.20
 @export var mutation_scale: float = 0.08
 @export var seed: int = 12345
 @export var fast_forward_scale: float = 2.0

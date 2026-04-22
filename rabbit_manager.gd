@@ -24,7 +24,7 @@ func spawn_initial_rabbits() -> void:
 		rabbit.global_position = _random_spawn_position()
 		rabbit.speed = randf_range(min_speed, max_speed)
 		rabbit.vision_distance = randf_range(min_vision_distance, max_vision_distance)
-		rabbit.show_vision_debug = debug_first_rabbit_fov and i == 0
+		rabbit.show_vision_debug = debug_first_rabbit_fov # and i == 0
 		get_parent().add_child.call_deferred(rabbit)
 
 func spawn_with_genomes(genomes: Array[Dictionary]) -> void:
@@ -46,7 +46,7 @@ func spawn_with_genomes(genomes: Array[Dictionary]) -> void:
 		rabbit.parent1_id = int(genome.get("parent1_id", -1))
 		rabbit.parent2_id = int(genome.get("parent2_id", -1))
 		rabbit.generation = int(genome.get("generation", 0))
-		rabbit.show_vision_debug = debug_first_rabbit_fov and i == 0
+		rabbit.show_vision_debug = debug_first_rabbit_fov # and i == 0
 		get_parent().add_child.call_deferred(rabbit)
 
 func _random_spawn_position() -> Vector2:

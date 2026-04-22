@@ -23,6 +23,8 @@ script = ExtResource("4_vfc8g")
 [node name="WolfManager" type="Node2D" parent="." unique_id=937958797]
 script = ExtResource("5_e86am")
 initial_wolf_count = 10
+min_speed = 200.0
+max_speed = 300.0
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2029425963]
 position = Vector2(-3, -3)

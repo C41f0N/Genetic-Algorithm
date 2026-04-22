@@ -30,7 +30,7 @@ func spawn_initial_wolves() -> void:
 		wolf.health_decay_rate = randf_range(min_health_decay_rate, max_health_decay_rate)
 		wolf.max_health = randf_range(min_max_health, max_max_health)
 		wolf.health = wolf.max_health
-		wolf.show_vision_debug = debug_first_wolf_fov and i == 0
+		wolf.show_vision_debug = debug_first_wolf_fov # and i == 0
 		get_parent().add_child.call_deferred(wolf)
 
 func reset_for_generation() -> void:
