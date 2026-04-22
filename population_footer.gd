@@ -19,4 +19,7 @@ func _update_counts() -> void:
 	var rabbits = get_tree().get_nodes_in_group("rabbit").size()
 	var wolves = get_tree().get_nodes_in_group("wolf").size()
 	var carrots = get_tree().get_nodes_in_group("carrot").size()
-	text = "Rabbits: %d   |   Wolves: %d   |   Carrots: %d" % [rabbits, wolves, carrots]
+	var suffix = ""
+	if GAManager != null and GAManager.enabled:
+		suffix = "   |   Gen: %d   |   Phase: %s" % [GAManager.generation, GAManager.get_phase_name()]
+	text = "Rabbits: %d   |   Wolves: %d   |   Carrots: %d%s" % [rabbits, wolves, carrots, suffix]

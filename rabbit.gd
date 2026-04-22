@@ -32,6 +32,12 @@ var predator_memory_time: float = 0.0
 var carrots_eaten: int = 0
 var predator_escapes: int = 0
 var alive_time: float = 0.0
+var genome_id: int = -1
+var parent1_id: int = -1
+var parent2_id: int = -1
+var generation: int = 0
+var death_cause: String = ""
+var fitness_score: float = 0.0
 
 func _ready() -> void:
 	randomize()
@@ -49,6 +55,7 @@ func _physics_process(delta: float) -> void:
 	$HealthBar.queue_redraw()
 
 	if health <= 0.0:
+		_register_death("starvation")
 		queue_free()
 		return
 	
@@ -211,7 +218,29 @@ func eat_food(energy: float) -> void:
 
 
 func get_eaten_by_wolf() -> void:
+	_register_death("wolf")
 	queue_free()
+
+
+func snapshot_fitness_data() -> Dictionary:
+	return {
+		"genome_id": genome_id,
+		"alive_time": alive_time,
+		"carrots_eaten": carrots_eaten,
+		"predator_escapes": predator_escapes,
+		"health": health,
+		"max_health": max_health,
+		"death_cause": death_cause,
+	}
+
+
+func _register_death(cause: String) -> void:
+	if death_cause != "":
+		return
+
+	death_cause = cause
+	if GAManager != null and GAManager.enabled:
+		GAManager.register_rabbit_death(self, cause)
 		
 		
 func pick_new_target():

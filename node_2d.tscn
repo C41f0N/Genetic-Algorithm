@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://6bur4jjqrnw0" path="res://wolf_manager.gd" id="5_e86am"]
 [ext_resource type="Script" uid="uid://dh36bcgp4xqdq" path="res://entity_details_panel.gd" id="6_bimim"]
 [ext_resource type="Script" uid="uid://cdoedu0ort2qf" path="res://population_footer.gd" id="7_bwuo3"]
+[ext_resource type="Script" path="res://ga_overlay.gd" id="8_2xl38"]
 
 [node name="Node2D" type="Node2D" unique_id=1429305689]
 script = ExtResource("1_7c6wd")
@@ -50,3 +51,11 @@ text = "Rabbits: 0   |   Wolves: 0   |   Carrots: 0"
 horizontal_alignment = 1
 vertical_alignment = 1
 script = ExtResource("7_bwuo3")
+
+[node name="GAOverlay" type="Label" parent="UI"]
+offset_left = 320.0
+offset_top = 12.0
+offset_right = 1040.0
+offset_bottom = 240.0
+autowrap_mode = 2
+script = ExtResource("8_2xl38")

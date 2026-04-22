@@ -37,14 +37,17 @@ func _update_text() -> void:
 
 	if _entity.is_in_group("rabbit"):
 		var rabbit = _entity
+		lines.append("Genome: #%d (Gen %d)" % [int(rabbit.genome_id), int(rabbit.generation)])
 		lines.append("Health: %.1f / %.1f" % [rabbit.health, rabbit.max_health])
 		lines.append("Speed: %.1f" % rabbit.speed)
 		lines.append("Vision: %.1f @ %.1f deg" % [rabbit.vision_distance, rabbit.vision_cone_angle])
+		lines.append("Lineage: %d x %d" % [int(rabbit.parent1_id), int(rabbit.parent2_id)])
 		var rabbit_states = ["IDLE", "FLEEING", "ROAMING"]
 		var rabbit_state = int(rabbit.state)
 		lines.append("State: %s" % (rabbit_states[rabbit_state] if rabbit_state >= 0 and rabbit_state < rabbit_states.size() else "UNKNOWN"))
 		lines.append("Carrots Eaten: %d" % int(rabbit.carrots_eaten))
 		lines.append("Predator Escapes: %d" % int(rabbit.predator_escapes))
+		lines.append("Fitness: %.3f" % float(rabbit.fitness_score))
 		lines.append("Alive Time: %.1fs" % rabbit.alive_time)
 	elif _entity.is_in_group("wolf"):
 		var wolf = _entity

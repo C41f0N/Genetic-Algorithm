@@ -18,6 +18,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 WorldConfig="*res://world_config.gd"
+GAManager="*res://ga_manager.gd"
 
 [physics]
 

@@ -1,0 +1,21 @@
+extends Label
+
+@export var update_interval: float = 0.25
+var _timer: float = 0.0
+
+func _ready() -> void:
+	text = ""
+	_update_text()
+
+func _process(delta: float) -> void:
+	_timer += delta
+	if _timer < update_interval:
+		return
+	_timer = 0.0
+	_update_text()
+
+func _update_text() -> void:
+	if GAManager == null or not GAManager.enabled:
+		text = "GA: disabled"
+		return
+	text = GAManager.get_overlay_text()
