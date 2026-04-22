@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://dc6ronh07ugi8"]
 
+[ext_resource type="Script" uid="uid://cxwow1ww5fqj3" path="res://entity_inspector.gd" id="1_7c6wd"]
+[ext_resource type="Script" uid="uid://5sh6y56w26dc" path="res://camera_drag_controller.gd" id="2_jo1vu"]
 [ext_resource type="Script" uid="uid://dvf8a5px1lbph" path="res://carrot_manager.gd" id="3_m0i7t"]
 [ext_resource type="Script" uid="uid://fg66ks01xxa7" path="res://rabbit_manager.gd" id="4_vfc8g"]
 [ext_resource type="Script" uid="uid://6bur4jjqrnw0" path="res://wolf_manager.gd" id="5_e86am"]
+[ext_resource type="Script" uid="uid://dh36bcgp4xqdq" path="res://entity_details_panel.gd" id="6_bimim"]
+[ext_resource type="Script" uid="uid://cdoedu0ort2qf" path="res://population_footer.gd" id="7_bwuo3"]
 
 [node name="Node2D" type="Node2D" unique_id=1429305689]
+script = ExtResource("1_7c6wd")
 
 [node name="CarrotManager" type="Node2D" parent="." unique_id=1083058930]
 script = ExtResource("3_m0i7t")
@@ -18,3 +23,30 @@ script = ExtResource("5_e86am")
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2029425963]
 position = Vector2(-3, -3)
 zoom = Vector2(0.895, 0.895)
+script = ExtResource("2_jo1vu")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=1391797432]
+
+[node name="EntityDetailsPanel" type="PanelContainer" parent="UI" unique_id=1203661328]
+visible = false
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 300.0
+offset_bottom = 260.0
+script = ExtResource("6_bimim")
+
+[node name="DetailsLabel" type="Label" parent="UI/EntityDetailsPanel" unique_id=1597809138]
+layout_mode = 2
+autowrap_mode = 2
+
+[node name="PopulationFooter" type="Label" parent="UI" unique_id=2111893113]
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -38.0
+offset_bottom = -8.0
+text = "Rabbits: 0   |   Wolves: 0   |   Carrots: 0"
+horizontal_alignment = 1
+vertical_alignment = 1
+script = ExtResource("7_bwuo3")

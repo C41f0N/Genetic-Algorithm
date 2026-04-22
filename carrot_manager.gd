@@ -26,21 +26,8 @@ func _process(delta: float) -> void:
 	spawn_carrot()
 
 func spawn_carrot() -> void:
-	var camera := get_viewport().get_camera_2d()
-	if camera == null:
-		return
-
-	var half_size := get_viewport_rect().size * 0.5
-	var min_pos := camera.global_position - half_size + Vector2(spawn_padding, spawn_padding)
-	var max_pos := camera.global_position + half_size - Vector2(spawn_padding, spawn_padding)
-	if min_pos.x > max_pos.x or min_pos.y > max_pos.y:
-		return
-
 	var carrot := carrot_scene.instantiate()
-	carrot.global_position = Vector2(
-		randf_range(min_pos.x, max_pos.x),
-		randf_range(min_pos.y, max_pos.y)
-	)
+	carrot.global_position = WorldConfig.random_point_in_world(spawn_padding)
 	add_child(carrot)
 
 func _active_carrot_count() -> int:

@@ -72,6 +72,8 @@ func _physics_process(delta: float) -> void:
 			move_to_target()
 
 	move_and_slide()
+	if WorldConfig.boundary_enabled:
+		global_position = WorldConfig.clamp_to_world(global_position)
 	if show_vision_debug:
 		queue_redraw()
 	
@@ -213,23 +215,7 @@ func get_eaten_by_wolf() -> void:
 		
 		
 func pick_new_target():
-	var camera = get_viewport().get_camera_2d()
-
-	if camera == null:
-		return
-
-	var screen_size = get_viewport_rect().size
-	var half = screen_size * 0.5
-
-	var cam_pos = camera.global_position
-
-	var min_pos = cam_pos - half
-	var max_pos = cam_pos + half
-
-	target_position = Vector2(
-		randf_range(min_pos.x, max_pos.x),
-		randf_range(min_pos.y, max_pos.y)
-	)
+	target_position = WorldConfig.random_point_in_world()
 
 
 func _draw() -> void:

@@ -29,21 +29,8 @@ func spawn_initial_wolves() -> void:
 		wolf.health_decay_rate = randf_range(min_health_decay_rate, max_health_decay_rate)
 		wolf.max_health = randf_range(min_max_health, max_max_health)
 		wolf.health = wolf.max_health
-		wolf.show_vision_debug = debug_first_wolf_fov and i == 0
+		wolf.show_vision_debug = debug_first_wolf_fov
 		get_parent().add_child.call_deferred(wolf)
 
 func _random_spawn_position() -> Vector2:
-	var camera := get_viewport().get_camera_2d()
-	if camera == null:
-		return global_position
-
-	var half_size := get_viewport_rect().size * 0.5
-	var min_pos := camera.global_position - half_size + Vector2(spawn_padding, spawn_padding)
-	var max_pos := camera.global_position + half_size - Vector2(spawn_padding, spawn_padding)
-	if min_pos.x > max_pos.x or min_pos.y > max_pos.y:
-		return camera.global_position
-
-	return Vector2(
-		randf_range(min_pos.x, max_pos.x),
-		randf_range(min_pos.y, max_pos.y)
-	)
+	return WorldConfig.random_point_in_world(spawn_padding)

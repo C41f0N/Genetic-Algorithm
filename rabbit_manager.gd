@@ -22,21 +22,8 @@ func spawn_initial_rabbits() -> void:
 		rabbit.global_position = _random_spawn_position()
 		rabbit.speed = randf_range(min_speed, max_speed)
 		rabbit.vision_distance = randf_range(min_vision_distance, max_vision_distance)
-		rabbit.show_vision_debug = debug_first_rabbit_fov and i == 0
+		rabbit.show_vision_debug = debug_first_rabbit_fov
 		get_parent().add_child.call_deferred(rabbit)
 
 func _random_spawn_position() -> Vector2:
-	var camera := get_viewport().get_camera_2d()
-	if camera == null:
-		return global_position
-
-	var half_size := get_viewport_rect().size * 0.5
-	var min_pos := camera.global_position - half_size + Vector2(spawn_padding, spawn_padding)
-	var max_pos := camera.global_position + half_size - Vector2(spawn_padding, spawn_padding)
-	if min_pos.x > max_pos.x or min_pos.y > max_pos.y:
-		return camera.global_position
-
-	return Vector2(
-		randf_range(min_pos.x, max_pos.x),
-		randf_range(min_pos.y, max_pos.y)
-	)
+	return WorldConfig.random_point_in_world(spawn_padding)
