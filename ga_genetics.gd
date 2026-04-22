@@ -5,7 +5,7 @@ const GENE_BOUNDS := {
 	"speed": Vector2(20.0, 300.0),
 	"vision_distance": Vector2(10.0, 300.0),
 	"vision_cone_angle": Vector2(15.0, 80.0),
-	"health_decay_rate": Vector2(1.5, 10),
+	"health_decay_rate": Vector2(0, 0),
 	"flee_speed_multiplier": Vector2(1.1, 2.3),
 	"predator_detection_distance": Vector2(40.0, 260.0),
 }
