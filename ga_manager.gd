@@ -11,10 +11,10 @@ signal generation_started(generation: int)
 signal phase_changed(phase_name: String)
 
 @export var enabled: bool = true
-@export var population_size: int = 12
+@export var population_size: int = 120
 @export var generation_duration_seconds: float = 120.0
 @export var inter_phase_delay_seconds: float = 2.0
-@export var elite_count: int = 2
+@export var elite_count: int = 20
 @export var mutation_rate: float = 0.10
 @export var mutation_scale: float = 0.08
 @export var seed: int = 12345

@@ -22,6 +22,7 @@ script = ExtResource("4_vfc8g")
 
 [node name="WolfManager" type="Node2D" parent="." unique_id=937958797]
 script = ExtResource("5_e86am")
+initial_wolf_count = 10
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=2029425963]
 position = Vector2(-3, -3)
@@ -128,12 +129,14 @@ autowrap_mode = 2
 
 [node name="Body" type="ScrollContainer" parent="UI/GABreedingPanel/VBox" unique_id=1641503763]
 layout_mode = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Content" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body" unique_id=1634870151]
+[node name="Content" type="GridContainer" parent="UI/GABreedingPanel/VBox/Body" unique_id=1634870151]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
+columns = 2
 
 [node name="LeaderboardBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=853193157]
 layout_mode = 2
@@ -145,15 +148,14 @@ layout_mode = 2
 text = "Ranked Rabbits"
 
 [node name="Leaderboard" type="RichTextLabel" parent="UI/GABreedingPanel/VBox/Body/Content/LeaderboardBox" unique_id=1403494883]
+custom_minimum_size = Vector2(300, 260)
 layout_mode = 2
 bbcode_enabled = true
 autowrap_mode = 2
-scroll_active = true
-custom_minimum_size = Vector2(300, 260)
 
 [node name="IterationBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=467105514]
 layout_mode = 2
-size_flags_horizontal = 2
+size_flags_horizontal = 3
 size_flags_vertical = 3
 
 [node name="IterationsTitle" type="Label" parent="UI/GABreedingPanel/VBox/Body/Content/IterationBox" unique_id=602744575]
@@ -163,22 +165,6 @@ text = "Breeding Iterations"
 [node name="IterationList" type="ItemList" parent="UI/GABreedingPanel/VBox/Body/Content/IterationBox" unique_id=58714196]
 custom_minimum_size = Vector2(280, 260)
 layout_mode = 2
-
-[node name="OffspringBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=212347688]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="OffspringTitle" type="Label" parent="UI/GABreedingPanel/VBox/Body/Content/OffspringBox" unique_id=1775109313]
-layout_mode = 2
-text = "Final Offspring"
-
-[node name="OffspringList" type="RichTextLabel" parent="UI/GABreedingPanel/VBox/Body/Content/OffspringBox" unique_id=837142990]
-layout_mode = 2
-bbcode_enabled = true
-autowrap_mode = 2
-scroll_active = true
-custom_minimum_size = Vector2(330, 260)
 
 [node name="IterationNav" type="HBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content/IterationBox" unique_id=73448208]
 layout_mode = 2
@@ -191,6 +177,21 @@ text = "Prev Child"
 layout_mode = 2
 text = "Next Child"
 
+[node name="OffspringBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=212347688]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="OffspringTitle" type="Label" parent="UI/GABreedingPanel/VBox/Body/Content/OffspringBox" unique_id=1775109313]
+layout_mode = 2
+text = "Final Offspring"
+
+[node name="OffspringList" type="RichTextLabel" parent="UI/GABreedingPanel/VBox/Body/Content/OffspringBox" unique_id=837142990]
+custom_minimum_size = Vector2(330, 260)
+layout_mode = 2
+bbcode_enabled = true
+autowrap_mode = 2
+
 [node name="DetailBox" type="VBoxContainer" parent="UI/GABreedingPanel/VBox/Body/Content" unique_id=206503847]
 layout_mode = 2
 size_flags_horizontal = 3
@@ -201,11 +202,10 @@ layout_mode = 2
 text = "Child Detail"
 
 [node name="Detail" type="RichTextLabel" parent="UI/GABreedingPanel/VBox/Body/Content/DetailBox" unique_id=294781605]
+custom_minimum_size = Vector2(330, 260)
 layout_mode = 2
 bbcode_enabled = true
 autowrap_mode = 2
-scroll_active = true
-custom_minimum_size = Vector2(330, 260)
 
 [node name="BottomBar" type="HBoxContainer" parent="UI/GABreedingPanel/VBox" unique_id=1022158927]
 layout_mode = 2
