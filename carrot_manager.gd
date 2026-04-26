@@ -2,8 +2,8 @@ extends Node2D
 
 @export var carrot_scene: PackedScene = preload("res://carrot.tscn")
 @export var spawn_interval: float = 1.5
-@export var carrots_per_rabbit: float = 1.5
-@export var max_carrots: int = 24
+@export var carrots_per_rabbit: float = 2.0
+@export var max_carrots: int = 40
 @export var spawn_padding: float = 80.0
 
 var _spawn_timer: float = 0.0

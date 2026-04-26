@@ -11,12 +11,12 @@ signal generation_started(generation: int)
 signal phase_changed(phase_name: String)
 
 @export var enabled: bool = true
-@export var population_size: int = 120
-@export var generation_duration_seconds: float = 120.0
+@export var population_size: int = 80
+@export var generation_duration_seconds: float = 60.0
 @export var inter_phase_delay_seconds: float = 2.0
-@export var elite_count: int = 20
-@export var mutation_rate: float = 0.20
-@export var mutation_scale: float = 0.08
+@export var elite_count: int = 10
+@export var mutation_rate: float = 0.50
+@export var mutation_scale: float = 0.40
 @export var seed: int = 12345
 @export var fast_forward_scale: float = 2.0
 
@@ -36,6 +36,7 @@ var _last_ranked: Array[Dictionary] = []
 var _last_breeding_lines: Array[String] = []
 var _last_breeding_iterations: Array[Dictionary] = []
 var _last_generation_report: Dictionary = {}
+var _generation_history: Array[Dictionary] = []
 
 func _ready() -> void:
 	_rng.seed = seed
@@ -76,6 +77,7 @@ func start_ga() -> void:
 	_last_breeding_lines.clear()
 	_last_breeding_iterations.clear()
 	_last_generation_report.clear()
+	_generation_history.clear()
 	_start_setup_phase()
 
 func register_rabbit_death(rabbit: Node, cause: String) -> void:
@@ -242,6 +244,7 @@ func _begin_evaluation() -> void:
 		"breeding_iterations": [],
 		"next_genomes": [],
 	}
+	_generation_history.append(_last_generation_report.get("summary", {}).duplicate(true))
 	review_locked = true
 	paused = false
 	_apply_time_scale()
@@ -315,7 +318,7 @@ func _calculate_fitness(metrics: Dictionary) -> float:
 	var escapes = min(float(metrics.get("predator_escapes", 0.0)) / 5.0, 1.0)
 	var max_health = max(float(metrics.get("max_health", 100.0)), 1.0)
 	var health_ratio = clamp(float(metrics.get("health", 0.0)) / max_health, 0.0, 1.0)
-	return 0.45 * carrots + 0.30 * survival + 0.15 * escapes + 0.10 * health_ratio
+	return 0.25 * carrots + 0.40 * survival + 0.25 * escapes + 0.10 * health_ratio
 
 func _breed_next_generation() -> Array[Dictionary]:
 	_last_breeding_lines.clear()
@@ -365,7 +368,7 @@ func _breed_next_generation() -> Array[Dictionary]:
 
 func _tournament_pick(pool: Array[Dictionary]) -> Dictionary:
 	var best: Dictionary = pool[_rng.randi_range(0, pool.size() - 1)]
-	for _i in range(2):
+	for _i in range(3):
 		var candidate: Dictionary = pool[_rng.randi_range(0, pool.size() - 1)]
 		if float(candidate.get("fitness", 0.0)) > float(best.get("fitness", 0.0)):
 			best = candidate
@@ -405,19 +408,33 @@ func _apply_time_scale() -> void:
 	else:
 		Engine.time_scale = 1.0
 
+func get_generation_history() -> Array[Dictionary]:
+	return _generation_history
+
 func _build_generation_summary() -> Dictionary:
 	var total_fitness := 0.0
 	var best_fitness := 0.0
 	var total_carrots := 0
+	var total_speed := 0.0
+	var survivors := 0
 	for row in _last_ranked:
 		var fitness = float(row.get("fitness", 0.0))
 		total_fitness += fitness
 		best_fitness = max(best_fitness, fitness)
 		var metrics: Dictionary = row.get("metrics", {})
 		total_carrots += int(metrics.get("carrots_eaten", 0))
+		if String(metrics.get("death_cause", "")) == "" or String(metrics.get("death_cause", "")) == "alive_at_timeout":
+			survivors += 1
+		var genome: Dictionary = row.get("genome", {})
+		total_speed += float(genome.get("speed", 0.0))
+	var pop := _last_ranked.size()
 	return {
-		"population": _last_ranked.size(),
+		"generation": generation,
+		"population": pop,
 		"best_fitness": best_fitness,
-		"avg_fitness": 0.0 if _last_ranked.is_empty() else total_fitness / float(_last_ranked.size()),
+		"avg_fitness": 0.0 if pop == 0 else total_fitness / float(pop),
 		"total_carrots": total_carrots,
+		"survivors": survivors,
+		"survival_rate": 0.0 if pop == 0 else float(survivors) / float(pop),
+		"avg_speed": 0.0 if pop == 0 else total_speed / float(pop),
 	}

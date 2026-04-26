@@ -11,6 +11,11 @@ func _ready() -> void:
 	if _details_panel and _details_panel.has_method("clear_entity"):
 		_details_panel.clear_entity()
 
+	var graph_btn = get_node_or_null("UI/GraphToggle")
+	var graph_panel = get_node_or_null("UI/PerformanceGraph")
+	if graph_btn and graph_panel:
+		graph_btn.pressed.connect(func(): graph_panel.visible = not graph_panel.visible)
+
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and not event.pressed:
 		# Avoid stealing clicks from UI controls.

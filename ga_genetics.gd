@@ -6,8 +6,18 @@ const GENE_BOUNDS := {
 	"vision_distance": Vector2(10.0, 300.0),
 	"vision_cone_angle": Vector2(15.0, 80.0),
 	"health_decay_rate": Vector2(0, 0),
-	"flee_speed_multiplier": Vector2(1.1, 2.3),
-	"predator_detection_distance": Vector2(40.0, 260.0),
+	"flee_speed_multiplier": Vector2(1.0, 2.5),
+	"predator_detection_distance": Vector2(30.0, 280.0),
+}
+
+## Narrow bounds used only for generation 0 — ensures rabbits start weak.
+const INITIAL_BOUNDS := {
+	"speed": Vector2(20.0, 80.0),
+	"vision_distance": Vector2(10.0, 60.0),
+	"vision_cone_angle": Vector2(15.0, 30.0),
+	"health_decay_rate": Vector2(0, 0),
+	"flee_speed_multiplier": Vector2(1.0, 1.2),
+	"predator_detection_distance": Vector2(30.0, 70.0),
 }
 
 const GENE_KEYS := [
@@ -27,8 +37,10 @@ static func random_genome(rng: RandomNumberGenerator, genome_id: int, generation
 		"parent2_id": -1,
 		"mutations": [],
 	}
+	# Gen 0 uses narrow initial bounds; later gens use full bounds.
+	var bounds_table: Dictionary = INITIAL_BOUNDS if generation == 0 else GENE_BOUNDS
 	for key in GENE_KEYS:
-		var bounds: Vector2 = GENE_BOUNDS[key]
+		var bounds: Vector2 = bounds_table[key]
 		g[key] = rng.randf_range(bounds.x, bounds.y)
 	return g
 
@@ -41,7 +53,8 @@ static func blend_crossover(parent_a: Dictionary, parent_b: Dictionary, child_id
 		"mutations": [],
 	}
 	for key in GENE_KEYS:
-		var value = (float(parent_a[key]) + float(parent_b[key])) * 0.5
+		# Pick the BETTER (higher) gene from each parent — averaging kills progress.
+		var value = max(float(parent_a[key]), float(parent_b[key]))
 		child[key] = clamp_to_gene_bounds(key, value)
 	return child
 
@@ -69,7 +82,9 @@ static func breed_child(parent_a: Dictionary, parent_b: Dictionary, child_id: in
 
 		var bounds: Vector2 = GENE_BOUNDS[key]
 		var range_size = bounds.y - bounds.x
-		var delta = rng.randf_range(-range_size * mutation_scale, range_size * mutation_scale)
+		# Bias mutations upward (70% positive) to accelerate evolution.
+		var raw_delta = rng.randf_range(0.0, range_size * mutation_scale)
+		var delta = raw_delta if rng.randf() < 0.7 else -raw_delta
 		var old_value = float(child[key])
 		var new_value = clamp_to_gene_bounds(key, old_value + delta)
 		child[key] = new_value
